@@ -1,4 +1,0 @@
-Link do repozytorium na GitHubie:
-https://github.com/TWOJ_LOGIN/forysprojekt2
-
-(Zamień TWOJ_LOGIN na swoją nazwę użytkownika GitHub i wgraj ten plik na Moodle.)
