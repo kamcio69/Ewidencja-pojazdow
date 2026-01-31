@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ewidencja pojazdów</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <h1 class="mb-4">Ewidencja pojazdów</h1>
+    <div id="alertContainer"></div>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalPojazd" id="btnDodaj">Dodaj</button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Nr rejestracyjny</th>
+            <th>Marka</th>
+            <th>Model</th>
+            <th>Rok produkcji</th>
+            <th>Data przeglądu</th>
+            <th>Właściciel</th>
+            <th class="text-end">Akcje</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaPojazdy">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalPojazd" tabindex="-1" aria-labelledby="modalPojazdLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalPojazdLabel">Dodaj pojazd</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form id="formPojazd" novalidate>
+          <div class="modal-body">
+            <input type="hidden" id="pojazdIndex" value="">
+            <div class="mb-3">
+              <label for="nrRej" class="form-label">Nr rejestracyjny</label>
+              <input type="text" class="form-control" id="nrRej" required pattern="[A-Za-z0-9\s\-]{2,10}" maxlength="10">
+              <div class="invalid-feedback">Podaj poprawny numer rejestracyjny (2–10 znaków).</div>
+            </div>
+            <div class="mb-3">
+              <label for="marka" class="form-label">Marka</label>
+              <input type="text" class="form-control" id="marka" required maxlength="50">
+              <div class="invalid-feedback">Podaj markę.</div>
+            </div>
+            <div class="mb-3">
+              <label for="model" class="form-label">Model</label>
+              <input type="text" class="form-control" id="model" maxlength="50">
+            </div>
+            <div class="mb-3">
+              <label for="rok" class="form-label">Rok produkcji</label>
+              <input type="number" class="form-control" id="rok" min="1900" max="2030" required>
+              <div class="invalid-feedback">Podaj rok z zakresu 1900–2030.</div>
+            </div>
+            <div class="mb-3">
+              <label for="dataPrzegladu" class="form-label">Data przeglądu</label>
+              <input type="date" class="form-control" id="dataPrzegladu" required>
+              <div class="invalid-feedback">Podaj datę przeglądu.</div>
+            </div>
+            <div class="mb-3">
+              <label for="wlasciciel" class="form-label">Właściciel</label>
+              <input type="text" class="form-control" id="wlasciciel" required maxlength="100">
+              <div class="invalid-feedback">Podaj właściciela.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-primary" id="btnZapisz">Zapisz</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalUsun" tabindex="-1" aria-labelledby="modalUsunLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalUsunLabel">Potwierdzenie usunięcia</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <p>Czy na pewno chcesz usunąć ten pojazd?</p>
+          <p class="fw-bold mb-0" id="usunNrRej"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+          <button type="button" class="btn btn-danger" id="btnPotwierdzUsun">Usuń</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
